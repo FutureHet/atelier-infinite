@@ -1,12 +1,14 @@
-import { useState } from 'react';
 import {
   BookOpen,
   Lightbulb,
   Brush,
   Globe2,
   Mail,
-  Check,
   Sparkles,
+  X,
+  Home,
+  ZoomIn,
+  Bookmark,
 } from 'lucide-react';
 import { getArtworkById, getRoomById } from '../data/galleryData';
 import { useGalleryStore, type SidebarTab } from '../store/useGalleryStore';
@@ -17,16 +19,20 @@ const TABS: { id: SidebarTab; label: string; icon: typeof BookOpen }[] = [
   { id: 'process', label: 'Process', icon: Brush },
 ];
 
-export function ArtworkSidebar() {
+export function ArtworkSidebar({ onMobileClose }: { onMobileClose?: () => void }) {
   const selectedArtworkId = useGalleryStore((s) => s.selectedArtworkId);
   const sidebarTab = useGalleryStore((s) => s.sidebarTab);
   const setSidebarTab = useGalleryStore((s) => s.setSidebarTab);
   const enterWorld3D = useGalleryStore((s) => s.enterWorld3D);
-
-  const [inquiryNotedId, setInquiryNotedId] = useState<string | null>(null);
+  const openInquiry = useGalleryStore((s) => s.openInquiry);
+  const openViewInRoom = useGalleryStore((s) => s.openViewInRoom);
+  const openLoupe = useGalleryStore((s) => s.openLoupe);
+  const shortlistIds = useGalleryStore((s) => s.shortlistIds);
+  const toggleShortlist = useGalleryStore((s) => s.toggleShortlist);
 
   const artwork = getArtworkById(selectedArtworkId);
   const room = getRoomById(artwork.roomId);
+  const isSaved = shortlistIds.includes(artwork.id);
 
   const activeCopy =
     sidebarTab === 'story'
@@ -35,20 +41,42 @@ export function ArtworkSidebar() {
         ? artwork.inspiration
         : artwork.process;
 
-  const isInquiryNoted = inquiryNotedId === artwork.id;
-
   return (
     <aside
       aria-label="Selected artwork details"
       className="glass-panel flex w-full flex-col rounded-3xl p-5 lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-116px)] lg:w-[380px] lg:shrink-0 lg:overflow-y-auto"
     >
+      {onMobileClose && (
+        <div className="mb-3 flex items-center justify-between lg:hidden">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gallery-gold">
+            Artwork Dossier
+          </span>
+          <button
+            type="button"
+            onClick={onMobileClose}
+            aria-label="Close artwork details"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gallery-ink/12 bg-white/80 text-gallery-muted"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
       {/* Preview Thumbnail */}
-      <div className="relative overflow-hidden rounded-2xl border border-gallery-ink/10 bg-gallery-plaster shadow-sm">
+      <div className="group relative overflow-hidden rounded-2xl border border-gallery-ink/10 bg-gallery-plaster shadow-sm">
         <img
           src={artwork.imageSrc}
           alt={artwork.title}
           className="aspect-[4/3] w-full object-cover"
         />
+        <button
+          type="button"
+          onClick={openLoupe}
+          aria-label="Inspect brushwork with optical loupe"
+          className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md transition hover:bg-black/75"
+        >
+          <ZoomIn className="h-3 w-3 text-gallery-gold" aria-hidden="true" />
+          <span>Loupe</span>
+        </button>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-gallery-ink/60 via-gallery-ink/15 to-transparent p-3">
           <div className="flex items-center justify-between gap-2 text-[11px] text-gallery-wall">
             <span className="inline-flex items-center gap-1 font-medium">
@@ -60,6 +88,34 @@ export function ArtworkSidebar() {
             </span>
           </div>
         </div>
+      </div>
+
+      {/* Private Collector Quick Tools */}
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={openViewInRoom}
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-gallery-ink/12 bg-white/75 px-3 py-2 text-[11px] font-medium text-gallery-ink transition hover:border-gallery-gold/50 hover:bg-white"
+        >
+          <Home className="h-3.5 w-3.5 text-gallery-gold" aria-hidden="true" />
+          <span>View in Room</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => toggleShortlist(artwork.id)}
+          aria-pressed={isSaved}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[11px] font-medium transition ${
+            isSaved
+              ? 'border-gallery-gold bg-gallery-gold/15 text-gallery-ink'
+              : 'border-gallery-ink/12 bg-white/75 text-gallery-ink hover:border-gallery-gold/50 hover:bg-white'
+          }`}
+        >
+          <Bookmark
+            className={`h-3.5 w-3.5 ${isSaved ? 'fill-gallery-gold text-gallery-gold' : 'text-gallery-gold'}`}
+            aria-hidden="true"
+          />
+          <span>{isSaved ? 'In Viewing Room' : 'Save Piece'}</span>
+        </button>
       </div>
 
       {/* Title & Metadata */}
@@ -179,22 +235,11 @@ export function ArtworkSidebar() {
 
         <button
           type="button"
-          onClick={() => setInquiryNotedId(artwork.id)}
+          onClick={openInquiry}
           className="flex w-full items-center justify-center gap-2 rounded-2xl border border-gallery-ink/14 bg-white/75 px-4 py-2.5 text-xs font-medium text-gallery-ink transition hover:border-gallery-gold/50 hover:bg-white"
         >
-          {isInquiryNoted ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-              <span>Inquiry queued for “{artwork.title}” (Drawer in M5)</span>
-            </>
-          ) : (
-            <>
-              <Mail className="h-3.5 w-3.5 text-gallery-gold" aria-hidden="true" />
-              <span>
-                {artwork.priceLabel ?? 'Inquire / Acquire Piece'}
-              </span>
-            </>
-          )}
+          <Mail className="h-3.5 w-3.5 text-gallery-gold" aria-hidden="true" />
+          <span>{artwork.priceLabel ?? 'Inquire / Acquire Piece'}</span>
         </button>
       </div>
     </aside>

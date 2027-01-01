@@ -11,6 +11,29 @@ export type ViewMode = 'room' | 'canvas' | 'world3d';
 export type SidebarTab = 'story' | 'inspiration' | 'process';
 export type CameraMode = 'walk' | 'orbit';
 
+const SHORTLIST_STORAGE_KEY = 'atelier-infinite-shortlist-v1';
+
+function readInitialShortlist(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(SHORTLIST_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistShortlist(ids: string[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SHORTLIST_STORAGE_KEY, JSON.stringify(ids));
+  } catch {
+    // Ignore storage quota errors in private browsing
+  }
+}
+
 interface GalleryState {
   activeRoomId: RoomId;
   selectedArtworkId: string;
@@ -21,6 +44,12 @@ interface GalleryState {
   cameraMode: CameraMode;
   searchQuery: string;
   isArtistModalOpen: boolean;
+  isInquiryOpen: boolean;
+  isMobileSidebarOpen: boolean;
+  shortlistIds: string[];
+  isViewingRoomOpen: boolean;
+  isViewInRoomOpen: boolean;
+  isLoupeOpen: boolean;
 
   setActiveRoom: (roomId: RoomId, autoSelectFirst?: boolean) => void;
   nextRoom: () => void;
@@ -35,6 +64,17 @@ interface GalleryState {
   setSearchQuery: (query: string) => void;
   openArtistModal: () => void;
   closeArtistModal: () => void;
+  openInquiry: () => void;
+  closeInquiry: () => void;
+  toggleMobileSidebar: () => void;
+  closeMobileSidebar: () => void;
+  toggleShortlist: (artworkId: string) => void;
+  openViewingRoom: () => void;
+  closeViewingRoom: () => void;
+  openViewInRoom: () => void;
+  closeViewInRoom: () => void;
+  openLoupe: () => void;
+  closeLoupe: () => void;
 }
 
 const DEFAULT_ARTWORK_ID = ARTWORKS[0].id;
@@ -49,6 +89,12 @@ export const useGalleryStore = create<GalleryState>((set, get) => ({
   cameraMode: 'walk',
   searchQuery: '',
   isArtistModalOpen: false,
+  isInquiryOpen: false,
+  isMobileSidebarOpen: false,
+  shortlistIds: readInitialShortlist(),
+  isViewingRoomOpen: false,
+  isViewInRoomOpen: false,
+  isLoupeOpen: false,
 
   setActiveRoom: (roomId, autoSelectFirst = true) => {
     const state = get();
@@ -121,6 +167,31 @@ export const useGalleryStore = create<GalleryState>((set, get) => ({
   setSearchQuery: (query) => set({ searchQuery: query }),
 
   openArtistModal: () => set({ isArtistModalOpen: true }),
-
   closeArtistModal: () => set({ isArtistModalOpen: false }),
+
+  openInquiry: () => set({ isInquiryOpen: true }),
+  closeInquiry: () => set({ isInquiryOpen: false }),
+
+  toggleMobileSidebar: () =>
+    set((state) => ({ isMobileSidebarOpen: !state.isMobileSidebarOpen })),
+  closeMobileSidebar: () => set({ isMobileSidebarOpen: false }),
+
+  toggleShortlist: (artworkId) =>
+    set((state) => {
+      const exists = state.shortlistIds.includes(artworkId);
+      const next = exists
+        ? state.shortlistIds.filter((id) => id !== artworkId)
+        : [...state.shortlistIds, artworkId];
+      persistShortlist(next);
+      return { shortlistIds: next };
+    }),
+
+  openViewingRoom: () => set({ isViewingRoomOpen: true }),
+  closeViewingRoom: () => set({ isViewingRoomOpen: false }),
+
+  openViewInRoom: () => set({ isViewInRoomOpen: true }),
+  closeViewInRoom: () => set({ isViewInRoomOpen: false }),
+
+  openLoupe: () => set({ isLoupeOpen: true }),
+  closeLoupe: () => set({ isLoupeOpen: false }),
 }));
