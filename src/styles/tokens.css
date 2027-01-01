@@ -1,0 +1,60 @@
+:root {
+  /* Sunlit Minimalist Architectural Museum Palette */
+  --gallery-bg: #f5f1ea;
+  --gallery-wall: #faf8f4;
+  --gallery-plaster: #ede7dd;
+  --gallery-oak: #d6bc9c;
+  --gallery-oak-dark: #ae8c65;
+  --gallery-ink: #1c1917;
+  --gallery-muted: #6c655c;
+  --gallery-accent: #2c2723;
+  --gallery-gold: #b08852;
+
+  /* Frosted Glass Surface Tokens */
+  --glass-bg: rgba(252, 250, 246, 0.76);
+  --glass-bg-strong: rgba(252, 250, 246, 0.9);
+  --glass-border: rgba(28, 25, 23, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.78);
+  --glass-blur: 20px;
+
+  /* Layout Rhythm */
+  --topbar-height: 68px;
+  --sidebar-width: 380px;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 12px 36px rgba(28, 25, 23, 0.08),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+.glass-pill {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 8px 28px rgba(28, 25, 23, 0.09),
+    inset 0 1px 0 var(--glass-highlight);
+}
+
+.glass-modal {
+  background: rgba(250, 248, 244, 0.93);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(28, 25, 23, 0.11);
+  box-shadow:
+    0 32px 80px rgba(28, 25, 23, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Subtle architectural skylight ambient background */
+.museum-atmosphere {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 252, 244, 0.95) 0%, rgba(245, 241, 234, 0) 70%),
+    linear-gradient(180deg, #faf8f4 0%, #f3eee6 64%, #e5d4be 100%);
+}
