@@ -1,8 +1,27 @@
+@import 'tailwindcss';
 @import './styles/tokens.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-gallery-bg: var(--gallery-bg);
+  --color-gallery-wall: var(--gallery-wall);
+  --color-gallery-plaster: var(--gallery-plaster);
+  --color-gallery-oak: var(--gallery-oak);
+  --color-gallery-oak-dark: var(--gallery-oak-dark);
+  --color-gallery-ink: var(--gallery-ink);
+  --color-gallery-muted: var(--gallery-muted);
+  --color-gallery-accent: var(--gallery-accent);
+  --color-gallery-gold: var(--gallery-gold);
+
+  --shadow-glass: 0 8px 32px rgba(28, 25, 23, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-glass-lg: 0 24px 64px rgba(28, 25, 23, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --shadow-frame: 0 18px 40px -12px rgba(28, 25, 23, 0.22), 0 4px 12px rgba(28, 25, 23, 0.08);
+
+  --blur-museum: 20px;
+}
 
 @layer base {
   html,
