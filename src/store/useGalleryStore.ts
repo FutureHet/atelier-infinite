@@ -21,6 +21,8 @@ interface GalleryState {
   cameraMode: CameraMode;
   searchQuery: string;
   isArtistModalOpen: boolean;
+  isInquiryOpen: boolean;
+  isMobileSidebarOpen: boolean;
 
   setActiveRoom: (roomId: RoomId, autoSelectFirst?: boolean) => void;
   nextRoom: () => void;
@@ -35,6 +37,10 @@ interface GalleryState {
   setSearchQuery: (query: string) => void;
   openArtistModal: () => void;
   closeArtistModal: () => void;
+  openInquiry: () => void;
+  closeInquiry: () => void;
+  toggleMobileSidebar: () => void;
+  closeMobileSidebar: () => void;
 }
 
 const DEFAULT_ARTWORK_ID = ARTWORKS[0].id;
@@ -49,6 +55,8 @@ export const useGalleryStore = create<GalleryState>((set, get) => ({
   cameraMode: 'walk',
   searchQuery: '',
   isArtistModalOpen: false,
+  isInquiryOpen: false,
+  isMobileSidebarOpen: false,
 
   setActiveRoom: (roomId, autoSelectFirst = true) => {
     const state = get();
@@ -123,4 +131,13 @@ export const useGalleryStore = create<GalleryState>((set, get) => ({
   openArtistModal: () => set({ isArtistModalOpen: true }),
 
   closeArtistModal: () => set({ isArtistModalOpen: false }),
+
+  openInquiry: () => set({ isInquiryOpen: true }),
+
+  closeInquiry: () => set({ isInquiryOpen: false }),
+
+  toggleMobileSidebar: () =>
+    set((state) => ({ isMobileSidebarOpen: !state.isMobileSidebarOpen })),
+
+  closeMobileSidebar: () => set({ isMobileSidebarOpen: false }),
 }));

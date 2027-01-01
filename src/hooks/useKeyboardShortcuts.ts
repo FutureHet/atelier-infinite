@@ -8,6 +8,10 @@ export function useKeyboardShortcuts(): void {
   const exitWorld3D = useGalleryStore((s) => s.exitWorld3D);
   const isArtistModalOpen = useGalleryStore((s) => s.isArtistModalOpen);
   const closeArtistModal = useGalleryStore((s) => s.closeArtistModal);
+  const isInquiryOpen = useGalleryStore((s) => s.isInquiryOpen);
+  const closeInquiry = useGalleryStore((s) => s.closeInquiry);
+  const isMobileSidebarOpen = useGalleryStore((s) => s.isMobileSidebarOpen);
+  const closeMobileSidebar = useGalleryStore((s) => s.closeMobileSidebar);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -18,9 +22,19 @@ export function useKeyboardShortcuts(): void {
         target?.isContentEditable;
 
       if (event.key === 'Escape') {
+        if (isInquiryOpen) {
+          event.preventDefault();
+          closeInquiry();
+          return;
+        }
         if (isArtistModalOpen) {
           event.preventDefault();
           closeArtistModal();
+          return;
+        }
+        if (isMobileSidebarOpen) {
+          event.preventDefault();
+          closeMobileSidebar();
           return;
         }
         if (viewMode === 'world3d') {
@@ -30,7 +44,7 @@ export function useKeyboardShortcuts(): void {
         }
       }
 
-      if (isTyping || isArtistModalOpen || viewMode === 'world3d') {
+      if (isTyping || isArtistModalOpen || isInquiryOpen || viewMode === 'world3d') {
         return;
       }
 
@@ -45,5 +59,16 @@ export function useKeyboardShortcuts(): void {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [nextRoom, prevRoom, viewMode, exitWorld3D, isArtistModalOpen, closeArtistModal]);
+  }, [
+    nextRoom,
+    prevRoom,
+    viewMode,
+    exitWorld3D,
+    isArtistModalOpen,
+    closeArtistModal,
+    isInquiryOpen,
+    closeInquiry,
+    isMobileSidebarOpen,
+    closeMobileSidebar,
+  ]);
 }

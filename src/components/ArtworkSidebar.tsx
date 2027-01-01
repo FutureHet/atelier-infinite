@@ -1,12 +1,11 @@
-import { useState } from 'react';
 import {
   BookOpen,
   Lightbulb,
   Brush,
   Globe2,
   Mail,
-  Check,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { getArtworkById, getRoomById } from '../data/galleryData';
 import { useGalleryStore, type SidebarTab } from '../store/useGalleryStore';
@@ -17,13 +16,12 @@ const TABS: { id: SidebarTab; label: string; icon: typeof BookOpen }[] = [
   { id: 'process', label: 'Process', icon: Brush },
 ];
 
-export function ArtworkSidebar() {
+export function ArtworkSidebar({ onMobileClose }: { onMobileClose?: () => void }) {
   const selectedArtworkId = useGalleryStore((s) => s.selectedArtworkId);
   const sidebarTab = useGalleryStore((s) => s.sidebarTab);
   const setSidebarTab = useGalleryStore((s) => s.setSidebarTab);
   const enterWorld3D = useGalleryStore((s) => s.enterWorld3D);
-
-  const [inquiryNotedId, setInquiryNotedId] = useState<string | null>(null);
+  const openInquiry = useGalleryStore((s) => s.openInquiry);
 
   const artwork = getArtworkById(selectedArtworkId);
   const room = getRoomById(artwork.roomId);
@@ -35,13 +33,26 @@ export function ArtworkSidebar() {
         ? artwork.inspiration
         : artwork.process;
 
-  const isInquiryNoted = inquiryNotedId === artwork.id;
-
   return (
     <aside
       aria-label="Selected artwork details"
       className="glass-panel flex w-full flex-col rounded-3xl p-5 lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-116px)] lg:w-[380px] lg:shrink-0 lg:overflow-y-auto"
     >
+      {onMobileClose && (
+        <div className="mb-3 flex items-center justify-between lg:hidden">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gallery-gold">
+            Artwork Dossier
+          </span>
+          <button
+            type="button"
+            onClick={onMobileClose}
+            aria-label="Close artwork details"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-gallery-ink/12 bg-white/80 text-gallery-muted"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
       {/* Preview Thumbnail */}
       <div className="relative overflow-hidden rounded-2xl border border-gallery-ink/10 bg-gallery-plaster shadow-sm">
         <img
@@ -179,22 +190,11 @@ export function ArtworkSidebar() {
 
         <button
           type="button"
-          onClick={() => setInquiryNotedId(artwork.id)}
+          onClick={openInquiry}
           className="flex w-full items-center justify-center gap-2 rounded-2xl border border-gallery-ink/14 bg-white/75 px-4 py-2.5 text-xs font-medium text-gallery-ink transition hover:border-gallery-gold/50 hover:bg-white"
         >
-          {isInquiryNoted ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-              <span>Inquiry queued for “{artwork.title}” (Drawer in M5)</span>
-            </>
-          ) : (
-            <>
-              <Mail className="h-3.5 w-3.5 text-gallery-gold" aria-hidden="true" />
-              <span>
-                {artwork.priceLabel ?? 'Inquire / Acquire Piece'}
-              </span>
-            </>
-          )}
+          <Mail className="h-3.5 w-3.5 text-gallery-gold" aria-hidden="true" />
+          <span>{artwork.priceLabel ?? 'Inquire / Acquire Piece'}</span>
         </button>
       </div>
     </aside>
