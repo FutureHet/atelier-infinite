@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, useEffect } from 'react';
-import { Search, X, User, LayoutGrid, Compass } from 'lucide-react';
+import { Search, X, User, LayoutGrid, Compass, Bookmark } from 'lucide-react';
 import {
   GALLERY_BRAND,
   filterArtworks,
@@ -14,6 +14,8 @@ export function TopBar() {
   const viewMode = useGalleryStore((s) => s.viewMode);
   const setViewMode = useGalleryStore((s) => s.setViewMode);
   const openArtistModal = useGalleryStore((s) => s.openArtistModal);
+  const shortlistIds = useGalleryStore((s) => s.shortlistIds);
+  const openViewingRoom = useGalleryStore((s) => s.openViewingRoom);
 
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
@@ -131,8 +133,23 @@ export function TopBar() {
           )}
         </div>
 
-        {/* Right: Artist Story + View Toggle Pill */}
+        {/* Right: Viewing Room + Artist Story + View Toggle Pill */}
         <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={openViewingRoom}
+            aria-label={`Open Private Viewing Room (${shortlistIds.length} saved)`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-gallery-ink/12 bg-white/70 px-3 py-1.5 text-xs font-medium text-gallery-ink transition hover:border-gallery-gold/50 hover:bg-white sm:text-sm"
+          >
+            <Bookmark className="h-3.5 w-3.5 text-gallery-gold" aria-hidden="true" />
+            <span className="hidden lg:inline">Viewing Room</span>
+            {shortlistIds.length > 0 && (
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gallery-ink px-1 text-[10px] font-semibold text-gallery-wall">
+                {shortlistIds.length}
+              </span>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={openArtistModal}

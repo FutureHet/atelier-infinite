@@ -11,6 +11,9 @@ import { BottomNavPill } from './BottomNavPill';
 import { RoomTourViewport } from './room3d/RoomTourViewport';
 import { World3DOverlay } from './world3d/World3DOverlay';
 import { InquiryDrawer } from './InquiryDrawer';
+import { ViewInRoomModal } from './collector/ViewInRoomModal';
+import { LoupeModal } from './collector/LoupeModal';
+import { PrivateViewingDrawer } from './collector/PrivateViewingDrawer';
 
 export function GalleryShell() {
   const viewMode = useGalleryStore((s) => s.viewMode);
@@ -98,6 +101,11 @@ export function GalleryShell() {
 
       {/* Private Acquisition Inquiry Drawer */}
       <InquiryDrawer />
+
+      {/* UHNW Collector Viewing Suite Modals & Drawers */}
+      <ViewInRoomModal />
+      <LoupeModal />
+      <PrivateViewingDrawer />
 
       {/* Immersive 360° 3D World Engine */}
       {viewMode === 'world3d' && <World3DOverlay />}

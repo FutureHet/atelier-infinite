@@ -12,6 +12,12 @@ export function useKeyboardShortcuts(): void {
   const closeInquiry = useGalleryStore((s) => s.closeInquiry);
   const isMobileSidebarOpen = useGalleryStore((s) => s.isMobileSidebarOpen);
   const closeMobileSidebar = useGalleryStore((s) => s.closeMobileSidebar);
+  const isLoupeOpen = useGalleryStore((s) => s.isLoupeOpen);
+  const closeLoupe = useGalleryStore((s) => s.closeLoupe);
+  const isViewInRoomOpen = useGalleryStore((s) => s.isViewInRoomOpen);
+  const closeViewInRoom = useGalleryStore((s) => s.closeViewInRoom);
+  const isViewingRoomOpen = useGalleryStore((s) => s.isViewingRoomOpen);
+  const closeViewingRoom = useGalleryStore((s) => s.closeViewingRoom);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -22,9 +28,24 @@ export function useKeyboardShortcuts(): void {
         target?.isContentEditable;
 
       if (event.key === 'Escape') {
+        if (isLoupeOpen) {
+          event.preventDefault();
+          closeLoupe();
+          return;
+        }
+        if (isViewInRoomOpen) {
+          event.preventDefault();
+          closeViewInRoom();
+          return;
+        }
         if (isInquiryOpen) {
           event.preventDefault();
           closeInquiry();
+          return;
+        }
+        if (isViewingRoomOpen) {
+          event.preventDefault();
+          closeViewingRoom();
           return;
         }
         if (isArtistModalOpen) {
@@ -44,7 +65,15 @@ export function useKeyboardShortcuts(): void {
         }
       }
 
-      if (isTyping || isArtistModalOpen || isInquiryOpen || viewMode === 'world3d') {
+      if (
+        isTyping ||
+        isArtistModalOpen ||
+        isInquiryOpen ||
+        isLoupeOpen ||
+        isViewInRoomOpen ||
+        isViewingRoomOpen ||
+        viewMode === 'world3d'
+      ) {
         return;
       }
 
@@ -70,5 +99,11 @@ export function useKeyboardShortcuts(): void {
     closeInquiry,
     isMobileSidebarOpen,
     closeMobileSidebar,
+    isLoupeOpen,
+    closeLoupe,
+    isViewInRoomOpen,
+    closeViewInRoom,
+    isViewingRoomOpen,
+    closeViewingRoom,
   ]);
 }
