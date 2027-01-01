@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880">
+  <defs>
+    <linearGradient id="coastSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c6270"/>
+      <stop offset="44%" stop-color="#d89d72"/>
+      <stop offset="56%" stop-color="#f5dec2"/>
+      <stop offset="100%" stop-color="#28505e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="880" fill="url(#coastSky)"/>
+  <circle cx="620" cy="430" r="68" fill="#fff1d8" opacity="0.88"/>
+  <path d="M0 540 Q300 505 600 545 T1200 530 L1200 880 L0 880 Z" fill="#234857" opacity="0.88"/>
+  <path d="M0 645 Q310 615 640 655 T1200 638 L1200 880 L0 880 Z" fill="#d9c0a3" opacity="0.86"/>
+  <path d="M0 648 Q310 620 640 658 T1200 642" fill="none" stroke="#fbf5ea" stroke-width="10" opacity="0.8"/>
+</svg>
