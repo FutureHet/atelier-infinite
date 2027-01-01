@@ -6,6 +6,21 @@ updates:
       interval: 'weekly'
     open-pull-requests-limit: 5
     groups:
+      react-and-three:
+        patterns:
+          - 'react*'
+          - '@types/react*'
+          - '@react-three/*'
+          - 'three'
+          - '@types/three'
+      vite-toolchain:
+        patterns:
+          - 'vite'
+          - '@vitejs/*'
+      tailwind:
+        patterns:
+          - 'tailwindcss'
+          - '@tailwindcss/*'
       minor-and-patch:
         patterns:
           - '*'
